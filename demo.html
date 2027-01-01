@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northbridge Hospital | Care close to home since 1962</title>
+<meta name="description" content="Northbridge Hospital: emergency care, specialist departments and online appointment booking.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0f2a33; --teal:#0d5c63; --teal-d:#083f45; --paper:#f6f3ee; --white:#fff;
+  --red:#b93a2b; --sand:#e8e1d6; --muted:#5b6b70; --line:#d9d2c6;
+  --serif:'Newsreader',Georgia,serif; --sans:'Public Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e0a53a;outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4vw,3.1rem)}
+h3{font-size:1.45rem}
+.wrap{width:min(1180px,92%);margin:auto}
+section{padding:100px 0}
+.head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.head p{color:var(--muted);max-width:460px}
+.label{display:block;font-size:.85rem;font-weight:600;color:var(--red);margin-bottom:10px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid var(--teal);border-radius:3px;background:var(--teal);color:#fff;font-weight:600;font-size:.95rem;transition:background .3s,color .3s,transform .3s var(--ease)}
+.btn:hover{background:var(--teal-d)}
+.btn:hover i{transform:translateX(4px)}
+.btn i{transition:transform .3s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.ghost:hover{background:var(--teal);color:#fff}
+.btn.light{background:#fff;border-color:#fff;color:var(--ink)}
+.btn.light:hover{background:var(--sand)}
+
+/* progress + header */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:200}
+.topbar{background:var(--ink);color:#cfdbdd;font-size:.83rem;padding:8px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:15px}
+.topbar a{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 28px rgba(15,42,51,.09)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px;transition:height .35s var(--ease)}
+header.scrolled .nav{height:66px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.4rem;line-height:1}
+.logo svg{width:38px;height:38px;flex:none}
+.logo small{display:block;font:500 .72rem var(--sans);color:var(--muted);margin-top:5px}
+nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+nav a:not(.btn){font-size:.93rem;font-weight:500;padding:6px 0;background:linear-gradient(var(--red),var(--red)) left bottom/0 2px no-repeat;transition:background-size .35s var(--ease)}
+nav a:not(.btn):hover,nav a.active{background-size:100% 2px}
+.burger{display:none;background:none;border:0;font-size:1.4rem}
+
+/* hero */
+.hero{padding:0;background:var(--teal-d);color:#fff}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:620px}
+.hero-copy{padding:80px 60px 80px max(4vw,calc((100vw - 1180px)/2));align-self:center}
+.hero h1{font-size:clamp(2.7rem,5.2vw,4.6rem);margin-bottom:24px}
+.hero h1 em{color:#f0c9a8}
+.hero p{max-width:490px;color:#d3e3e4;font-size:1.08rem;margin-bottom:34px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.hero .ghost:hover{background:#fff;color:var(--ink)}
+.hero-media{position:relative;overflow:hidden;min-height:380px;background:#31656a}
+.swiper.heroSwiper{position:absolute;inset:0}
+.heroSwiper img{width:100%;height:100%;object-fit:cover}
+.heroSwiper .swiper-slide-active img{animation:zoom 7s ease-out both}
+@keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.caption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);padding:16px 26px;font-size:.88rem;z-index:2;max-width:85%}
+.heroSwiper .swiper-pagination{text-align:right;padding-right:20px}
+.swiper-pagination-bullet-active{background:var(--red)!important}
+
+/* quick links */
+.quick{background:var(--white);border-bottom:1px solid var(--line)}
+.quick .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.quick a{padding:28px 24px;border-left:1px solid var(--line);display:flex;gap:16px;align-items:flex-start;transition:background .3s}
+.quick a:last-child{border-right:1px solid var(--line)}
+.quick a:hover{background:var(--paper)}
+.quick i{font-size:1.3rem;color:var(--teal);margin-top:5px;transition:transform .35s var(--ease)}
+.quick a:hover i{transform:translateY(-4px)}
+.quick b{display:block}
+.quick span{font-size:.85rem;color:var(--muted)}
+
+/* live ER board */
+.er{padding:60px 0}
+.er-grid{display:grid;grid-template-columns:1fr 2fr;gap:50px;align-items:center}
+.board{display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border:1px solid var(--line)}
+.board div{padding:26px;border-right:1px solid var(--line)}
+.board div:last-child{border:0}
+.board strong{display:block;font:500 3rem var(--serif);line-height:1.1}
+.board small{color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2e8b57;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,139,87,.5)}100%{box-shadow:0 0 0 10px rgba(46,139,87,0)}}
+
+/* departments */
+#departments{background:var(--white)}
+.dept{display:grid;grid-template-columns:300px 1fr;gap:50px}
+.tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:17px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:500;transition:padding .35s var(--ease),background .3s,color .3s}
+.tabs button:hover{padding-left:22px}
+.tabs button[aria-selected="true"]{background:var(--teal);color:#fff;padding-left:22px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.panel img{height:440px;width:100%;object-fit:cover;background:var(--sand)}
+.panel ul{list-style:none;margin:22px 0 28px}
+.panel li{padding:9px 0;border-bottom:1px dashed var(--line)}
+.panel li i{color:var(--teal);margin-right:10px;font-size:.8rem}
+.fade-in{animation:fadeUp .6s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* stats */
+.stats{background:var(--ink);color:#fff;padding:64px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.stats div{border-top:1px solid rgba(255,255,255,.25);padding-top:18px}
+.stats strong{font:400 3.4rem var(--serif);display:block;line-height:1.1}
+.stats span{color:#b7c9cc;font-size:.9rem}
+
+/* doctors */
+.tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:transparent;border:1px solid var(--line);border-radius:30px;padding:8px 17px;font-size:.88rem;transition:.3s}
+.chips button:hover{border-color:var(--ink)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.search{border:1px solid var(--line);background:#fff;padding:10px 16px;min-width:270px;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.doc{background:#fff;border:1px solid var(--line);text-align:left;padding:0;transition:transform .4s var(--ease),box-shadow .4s}
+.doc:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(15,42,51,.12)}
+.photo{height:310px;overflow:hidden;background:var(--sand)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.8);transition:transform .7s var(--ease),filter .4s}
+.doc:hover img{transform:scale(1.05);filter:saturate(1)}
+.doc .info{display:block;padding:20px}
+.doc h3{margin-bottom:2px}
+.doc .info span{display:block;font-size:.9rem;color:var(--muted)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;border:1px dashed var(--line)}
+
+/* booking */
+#book{background:var(--sand)}
+.book{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.book aside p{margin:18px 0;color:var(--muted)}
+form{background:#fff;padding:38px;border-top:4px solid var(--teal);box-shadow:0 20px 50px rgba(15,42,51,.08)}
+.steps{display:flex;gap:8px;list-style:none;margin-bottom:28px}
+.steps li{flex:1;font-size:.82rem;font-weight:600;color:var(--muted);padding-top:10px;border-top:3px solid var(--line);transition:.4s}
+.steps li.on{border-color:var(--teal);color:var(--ink)}
+fieldset{border:0;display:none}
+fieldset.on{display:block;animation:fadeUp .45s var(--ease) both}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+.field label,.lbl{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #bfc8ca;border-radius:3px;background:#fff;transition:border-color .3s,box-shadow .3s}
+.field :is(input,select,textarea):focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,92,99,.14);outline:0}
+.field.bad :is(input,select){border-color:var(--red)}
+.err{color:var(--red);font-size:.8rem;min-height:18px;display:block}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button{padding:10px;background:#fff;border:1px solid #bfc8ca;border-radius:3px;font-size:.88rem;transition:.25s}
+.slots button:hover:not(:disabled),.slots button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.form-nav{display:flex;justify-content:space-between;margin-top:18px}
+dl{display:grid;grid-template-columns:130px 1fr;gap:10px;margin:20px 0}
+dt{color:var(--muted)} dd{font-weight:600;overflow-wrap:anywhere}
+
+/* testimonials */
+.quotes .swiper{padding-bottom:50px}
+.quotes blockquote{max-width:820px;margin:auto;text-align:center;font:italic 400 clamp(1.4rem,2.6vw,2.1rem)/1.4 var(--serif)}
+.quotes cite{display:block;font:600 .9rem var(--sans);color:var(--muted);margin-top:24px}
+
+/* faq */
+#visit{background:#fff}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.faq{border-top:1px solid var(--line)}
+.faq button{width:100%;background:none;border:0;display:flex;justify-content:space-between;gap:20px;padding:19px 0;text-align:left;font-weight:600}
+.faq button i{transition:transform .35s var(--ease)}
+.faq.open button i{transform:rotate(45deg)}
+.answer{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility .4s}
+.answer>div{overflow:hidden}
+.answer p{padding-bottom:20px;color:var(--muted)}
+.faq{border:0;border-bottom:1px solid var(--line)}
+.faq.open .answer{grid-template-rows:1fr;visibility:visible}
+.insure{background:var(--paper);padding:30px;margin-top:28px}
+.insure input{width:100%;padding:12px;border:1px solid var(--line);margin:12px 0}
+
+footer{background:var(--ink);color:#b7c9cc;padding:70px 0 26px;font-size:.92rem}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;margin-bottom:14px}
+footer li{list-style:none;margin-bottom:8px}
+footer a{transition:color .3s} footer a:hover{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:46px;padding-top:22px;font-size:.8rem}
+
+dialog{margin:auto;border:0;width:min(760px,92vw);max-height:90vh;padding:0;color:var(--ink)}
+dialog[open]{animation:fadeUp .4s var(--ease)}
+dialog::backdrop{background:rgba(8,30,37,.7)}
+.modal{display:grid;grid-template-columns:280px 1fr}
+.modal img{width:100%;height:100%;min-height:360px;object-fit:cover;object-position:top;background:var(--sand)}
+.modal>div{padding:34px}
+.close{position:absolute;right:12px;top:10px;border:0;background:#fff;width:36px;height:36px;border-radius:50%}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,150px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:3px;z-index:300;visibility:hidden;transition:.45s var(--ease);width:max-content;max-width:92vw}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+#top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:50%;background:var(--teal);color:#fff;opacity:0;visibility:hidden;transition:.35s;z-index:90}
+#top.show{opacity:1;visibility:visible}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .burger{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-rows:0fr;visibility:hidden;transition:.4s var(--ease)}
+  nav ul{flex-direction:column;overflow:hidden;min-height:0;gap:18px}
+  nav.open{grid-template-rows:1fr;visibility:visible;padding:20px 0}
+  .hero-grid,.head,.er-grid,.dept,.panel,.book,.visit{grid-template-columns:1fr}
+  .hero-copy{padding:60px 4%}
+  .grid,.quick .wrap,.stats .wrap,.foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  section{padding:70px 0}
+  .grid,.quick .wrap,.row,.board,.foot,.modal{grid-template-columns:1fr}
+  .board div{border-right:0;border-bottom:1px solid var(--line)}
+  .slots{grid-template-columns:repeat(2,1fr)}
+  .topbar span{display:none}
+  form{padding:24px}
+  .modal img{height:280px;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div class="topbar"><div class="wrap">
+  <span><i class="fa-solid fa-location-dot"></i>&nbsp; 400 Riverside Avenue, Northbridge</span>
+  <div>Emergency: <a href="tel:+15550100911">(555) 010-0911</a></div>
+</div></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#home" class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="4" fill="#0d5c63"/><path d="M7 29c5-10 21-10 26 0" stroke="#f0c9a8" stroke-width="2.5" fill="none"/><path d="M20 7v14M13 14h14" stroke="#fff" stroke-width="4"/></svg>
+      <div>Northbridge<small>Hospital &amp; Medical Center</small></div>
+    </a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav id="menu">
+      <ul>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#doctors">Our doctors</a></li>
+        <li><a href="#visit">Patients &amp; visitors</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn" href="#book">Book appointment</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="intro">Serious medicine, from people who <em>know your name.</em></h1>
+      <p class="intro">For over sixty years, Northbridge has cared for families across the valley, from first breaths to complex heart surgery.</p>
+      <div class="actions intro">
+        <a href="#book" class="btn light">Book a visit <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#doctors" class="btn ghost">Find a doctor</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="swiper heroSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1200&q=80" alt="Hospital building exterior"><div class="caption">Main campus, open 24 hours a day</div></div>
+          <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&q=80" alt="Medical team at work"><div class="caption">Surgical teams on call around the clock</div></div>
+          <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80" alt="Bright hospital corridor"><div class="caption">The renovated east wing inpatient floor</div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quick"><div class="wrap">
+  <a href="#book"><i class="fa-regular fa-calendar-check"></i><div><b>Appointments</b><span>Choose a doctor and time</span></div></a>
+  <a href="#doctors"><i class="fa-solid fa-user-doctor"></i><div><b>Find a doctor</b><span>Search by name or specialty</span></div></a>
+  <a href="#visit"><i class="fa-regular fa-clock"></i><div><b>Visiting hours</b><span>Daily, 10 am to 8 pm</span></div></a>
+  <a href="#visit"><i class="fa-solid fa-file-shield"></i><div><b>Insurance</b><span>Check if your plan is accepted</span></div></a>
+</div></div>
+
+<section class="er">
+  <div class="wrap er-grid reveal">
+    <div>
+      <h3><span class="dot"></span>Current wait times</h3>
+      <small>Sample estimates. Updated <span id="updated"></span>. For life-threatening emergencies, call 911.</small>
+    </div>
+    <div class="board">
+      <div><strong id="w0">24</strong><small>minutes, Emergency Room</small></div>
+      <div><strong id="w1">12</strong><small>minutes, Urgent Care</small></div>
+      <div><strong id="w2">8</strong><small>minutes, Laboratory</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="departments">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="label">Departments</span><h2>Specialist care under one roof</h2></div>
+      <p>Your records, tests and specialists stay connected, so you only have to tell your story once.</p>
+    </div>
+    <div class="dept reveal">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="panel" id="panel" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats"><div class="wrap">
+  <div><strong data-count="1962" data-from="1900">1962</strong><span>Year we opened our doors</span></div>
+  <div><strong data-count="340">340</strong><span>Inpatient beds</span></div>
+  <div><strong data-count="185">185</strong><span>Physicians and surgeons</span></div>
+  <div><strong data-count="52000">52,000</strong><span>Emergency visits each year</span></div>
+</div></div>
+
+<section id="doctors">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="label">Our doctors</span><h2>Meet the people looking after you</h2></div>
+      <p>Select a profile to read about training, languages and clinic days.</p>
+    </div>
+    <div class="tools reveal">
+      <div class="chips" id="chips"></div>
+      <input class="search" id="search" type="search" placeholder="Search name or specialty" aria-label="Search doctors">
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book">
+    <aside class="reveal">
+      <span class="label">Appointments</span>
+      <h2>Book a clinic visit</h2>
+      <p>Three short steps. Our scheduling team confirms every request by phone within one working day.</p>
+      <p><i class="fa-solid fa-phone"></i>&nbsp; Prefer to talk? Call (555) 010-2200, weekdays 7 am to 7 pm.</p>
+    </aside>
+
+    <form id="form" class="reveal" novalidate>
+      <ol class="steps"><li class="on">1. Care</li><li>2. Time</li><li>3. Details</li></ol>
+
+      <fieldset class="on">
+        <div class="field"><label for="dept">Department</label><select id="dept" required></select><span class="err"></span></div>
+        <div class="field"><label for="doctor">Doctor</label><select id="doctor" required></select><span class="err"></span></div>
+        <div class="form-nav"><span></span><button type="button" class="btn next">Continue <i class="fa-solid fa-arrow-right"></i></button></div>
+      </fieldset>
+
+      <fieldset>
+        <div class="field"><label for="date">Date (weekdays)</label><input type="date" id="date" required><span class="err"></span></div>
+        <span class="lbl">Available times</span>
+        <div class="slots" id="slots"><small>Pick a date to see times.</small></div>
+        <span class="err" id="slotErr"></span>
+        <div class="form-nav"><button type="button" class="btn ghost back">Back</button><button type="button" class="btn next">Continue <i class="fa-solid fa-arrow-right"></i></button></div>
+      </fieldset>
+
+      <fieldset>
+        <div class="row">
+          <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required><span class="err"></span></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" required><span class="err"></span></div>
+        </div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><span class="err"></span></div>
+        <div class="field"><label for="note">Reason for visit (optional)</label><textarea id="note" rows="3"></textarea></div>
+        <div class="form-nav"><button type="button" class="btn ghost back">Back</button><button class="btn" type="submit">Request appointment</button></div>
+      </fieldset>
+
+      <fieldset id="done">
+        <h3><i class="fa-solid fa-circle-check" style="color:#2e8b57"></i> Request received</h3>
+        <dl id="summary"></dl>
+        <button type="button" class="btn ghost" id="again">Book another</button>
+      </fieldset>
+    </form>
+  </div>
+</section>
+
+<section class="quotes">
+  <div class="wrap reveal">
+    <div class="swiper quoteSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><blockquote>“The cardiology nurse drew my blockage on a napkin so my wife and I could understand it. That calmed us more than anything.”<cite>Robert H., cardiac patient</cite></blockquote></div>
+        <div class="swiper-slide"><blockquote>“Our daughter arrived six weeks early. The nursery team never once made us feel like we were in the way.”<cite>Amara and Joel T., parents</cite></blockquote></div>
+        <div class="swiper-slide"><blockquote>“I was walking the hallway the morning after my new hip, with a therapist cheering every step.”<cite>Linda M., orthopedic patient</cite></blockquote></div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit">
+    <div class="reveal">
+      <span class="label">Patients &amp; visitors</span>
+      <h2 style="margin-bottom:28px">Before you arrive</h2>
+      <div id="faqs"></div>
+    </div>
+    <div class="reveal">
+      <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=900&q=80" alt="Patient room" style="height:280px;width:100%;object-fit:cover;background:var(--sand)">
+      <div class="insure">
+        <h3>Is your insurance accepted?</h3>
+        <input id="ins" placeholder="Type your insurer, e.g. Aetna" aria-label="Insurer name">
+        <p id="insResult" aria-live="polite">We work with most major plans.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div><h3 style="color:#fff">Northbridge Hospital</h3><p>400 Riverside Avenue<br>Northbridge<br>Free parking in Garage B</p></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+15550100100">Main: (555) 010-0100</a></li><li><a href="tel:+15550102200">Scheduling: (555) 010-2200</a></li><li><a href="mailto:hello@northbridge.example">hello@northbridge.example</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#departments">Departments</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#visit">Visitor guide</a></li></ul></div>
+      <div><h4>Hours</h4><ul><li>Emergency: 24/7</li><li>Clinics: Mon to Fri, 8 to 5</li><li>Pharmacy: daily, 7 to 10</li></ul></div>
+    </div>
+    <div class="legal">© <span id="year"></span> Northbridge Hospital. Demonstration website with fictional people and information.</div>
+  </div>
+</footer>
+
+<dialog id="modal" aria-label="Doctor profile" data-lenis-prevent></dialog>
+<div id="toast" role="status"></div>
+<button id="top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const img = (id, w = 700) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80`;
+
+/* ---------- Data ---------- */
+const departments = [
+  {name:'Cardiology', img:'1628348068343-c6a848d2b6dd', title:'Heart & vascular care', text:'From blood pressure clinics to emergency catheterization, day or night.', list:['24-hour cardiac cath lab','Echocardiography and stress testing','Supervised cardiac rehabilitation']},
+  {name:'Orthopedics', img:'1576091160550-2173dba999ef', title:'Bones, joints & spine', text:'Getting you moving again, with surgery only when it is the right choice.', list:['Hip and knee replacement','Sports injury clinic','On-site physical therapy']},
+  {name:'Pediatrics', img:'1632053002928-1919605ee6f7', title:'Children’s health', text:'Gentle care and plain explanations for young patients and their parents.', list:['Newborn and well-child visits','Level II special care nursery','Child life specialists']},
+  {name:'Neurology', img:'1559757148-5c350d0d3c56', title:'Brain & nervous system', text:'Rapid stroke response and long-term support for neurological conditions.', list:['Certified stroke team','MRI and EEG services','Memory and headache clinics']},
+  {name:'Surgery', img:'1551190822-a9333d879b1f', title:'General & minimally invasive surgery', text:'Smaller incisions and clear recovery plans so you can get home sooner.', list:['Eight operating suites','Robotic-assisted procedures','Same-day surgery center']}
+];
+const doctors = [
+  {name:'Dr. Elena Marsh', dept:'Cardiology', role:'Interventional cardiologist', img:'1559839734-2b71ea197ec2', years:16, lang:'English, Spanish', days:'Mon, Wed, Thu', bio:'Leads the cath lab and has a particular interest in heart disease in women.'},
+  {name:'Dr. Samuel Okafor', dept:'Orthopedics', role:'Joint replacement surgeon', img:'1612349317150-e413f6a5b16d', years:12, lang:'English, Igbo', days:'Tue, Thu', bio:'Focuses on hip and knee replacement with early mobility recovery.'},
+  {name:'Dr. Priya Raman', dept:'Pediatrics', role:'Pediatrician', img:'1594824476967-48c8b964273f', years:9, lang:'English, Hindi, Tamil', days:'Mon to Fri', bio:'Enjoys helping new parents feel confident and has a drawer full of stickers.'},
+  {name:'Dr. Thomas Reyes', dept:'Neurology', role:'Stroke neurologist', img:'1622253692010-333f2da6031d', years:14, lang:'English, Tagalog', days:'Mon, Tue, Fri', bio:'Directs the stroke program and community prevention screenings.'},
+  {name:'Dr. Hannah Lindqvist', dept:'Surgery', role:'General surgeon', img:'1651008376811-b90baee60c1f', years:11, lang:'English, Swedish', days:'Wed, Fri', bio:'Specializes in minimally invasive hernia and gallbladder surgery.'},
+  {name:'Dr. Marcus Bell', dept:'Cardiology', role:'Heart failure specialist', img:'1537368910025-700350fe46c7', years:20, lang:'English', days:'Tue, Wed', bio:'Runs the heart failure clinic and teaches our resident physicians.'}
+];
+const faqs = [
+  ['What should I bring to my appointment?','A photo ID, your insurance card, a list of current medicines and any recent test results.'],
+  ['When can family visit?','General visiting is 10 am to 8 pm. One support person may stay overnight in maternity and pediatrics.'],
+  ['Where do I park?','Garage B on Riverside Avenue is free for patients and visitors. Emergency parking is beside the ER entrance.'],
+  ['How do I get my medical records?','Request them at the Health Information desk on level 1 or call the main line.']
+];
+
+/* Broken photo fallback */
+document.addEventListener('error', e => {
+  if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden';
+}, true);
+
+/* ---------- Smooth scroll and libraries ---------- */
+const lenis = (window.Lenis && !calm) ? new Lenis({duration:1.1}) : null;
+if (lenis) requestAnimationFrame(function raf(t){ lenis.raf(t); requestAnimationFrame(raf); });
+
+function goTo(target){
+  const el = $(target);
+  if (!el) return;
+  lenis ? lenis.scrollTo(el, {offset:-68}) : scrollTo({top: el.getBoundingClientRect().top + scrollY - 68, behavior: calm ? 'auto' : 'smooth'});
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  closeMenu();
+  goTo(a.getAttribute('href'));
+});
+
+if (window.Swiper) {
+  new Swiper('.heroSwiper', {effect:'fade', fadeEffect:{crossFade:true}, loop:true, speed:1200, autoplay: calm ? false : {delay:5500}, pagination:{el:'.heroSwiper .swiper-pagination', clickable:true}});
+  new Swiper('.quoteSwiper', {loop:true, speed:800, autoHeight:true, autoplay: calm ? false : {delay:6500, pauseOnMouseEnter:true}, pagination:{el:'.quoteSwiper .swiper-pagination', clickable:true}});
+}
+if (window.gsap && !calm) gsap.from('.intro', {y:40, opacity:0, duration:1, stagger:.15, ease:'power3.out'});
+
+/* ---------- Header, menu, progress ---------- */
+const burger = $('.burger'), menu = $('#menu');
+function setMenu(open){
+  menu.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.innerHTML = `<i class="fa-solid fa-${open ? 'xmark' : 'bars'}"></i>`;
+}
+const closeMenu = () => setMenu(false);
+burger.onclick = () => setMenu(!menu.classList.contains('open'));
+
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.transform = `scaleX(${max ? scrollY / max : 0})`;
+  $('#header').classList.toggle('scrolled', scrollY > 60);
+  $('#top').classList.toggle('show', scrollY > 700);
+  let current = '';
+  $$('main section[id], footer').forEach(s => { if (s.getBoundingClientRect().top < 200) current = s.id; });
+  $$('nav a:not(.btn)').forEach(a => a.classList.toggle('active', a.hash === '#' + current));
+}
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+$('#top').onclick = () => goTo('#home');
+
+/* ---------- Reveal and counters ---------- */
+const revealer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+}), {threshold:.1});
+$$('.reveal').forEach(el => revealer.observe(el));
+
+const counter = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  counter.unobserve(e.target);
+  const end = +e.target.dataset.count, from = +(e.target.dataset.from || 0), start = performance.now();
+  (function tick(now){
+    const p = calm ? 1 : Math.min(Math.max((now - start) / 1600, 0), 1);
+    const v = Math.round(from + (end - from) * (1 - Math.pow(1 - p, 3)));
+    e.target.textContent = end === 1962 ? v : v.toLocaleString('en-US');
+    if (p < 1) requestAnimationFrame(tick);
+  })(start);
+}), {threshold:.6});
+$$('[data-count]').forEach(el => counter.observe(el));
+
+/* ---------- Wait times (simulated) ---------- */
+function updateWaits(){
+  [[15,40],[5,25],[3,15]].forEach(([min,max], i) => {
+    const el = $('#w' + i);
+    const next = Math.min(max, Math.max(min, +el.textContent + Math.floor(Math.random()*7) - 3));
+    el.textContent = next;
+    el.classList.remove('fade-in'); void el.offsetWidth; el.classList.add('fade-in');
+  });
+  $('#updated').textContent = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+}
+updateWaits();
+setInterval(updateWaits, 15000);
+
+/* ---------- Departments ---------- */
+const tabs = $('#tabs');
+tabs.innerHTML = departments.map((d,i) => `<button role="tab" data-i="${i}">${d.name}<i class="fa-solid fa-chevron-right"></i></button>`).join('');
+function showDept(i){
+  const d = departments[i];
+  $$('button', tabs).forEach((b,n) => b.setAttribute('aria-selected', n === i));
+  $('#panel').innerHTML = `
+    <div class="fade-in">
+      <h3>${d.title}</h3><p>${d.text}</p>
+      <ul>${d.list.map(x => `<li><i class="fa-solid fa-check"></i>${x}</li>`).join('')}</ul>
+      <button class="btn ghost" data-book="${d.name}">Book ${d.name} <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    <img class="fade-in" src="${img(d.img)}" alt="${d.name} care">`;
+}
+tabs.onclick = e => { const b = e.target.closest('button'); if (b) showDept(+b.dataset.i); };
+$('#panel').onclick = e => { const b = e.target.closest('[data-book]'); if (b) startBooking(b.dataset.book); };
+showDept(0);
+
+/* ---------- Doctors ---------- */
+let filter = 'All';
+$('#chips').innerHTML = ['All', ...departments.map(d => d.name)].map(n => `<button class="${n === 'All' ? 'on' : ''}" data-f="${n}">${n}</button>`).join('');
+function renderDoctors(){
+  const q = $('#search').value.trim().toLowerCase();
+  const list = doctors.filter(d => (filter === 'All' || d.dept === filter) && `${d.name} ${d.dept} ${d.role}`.toLowerCase().includes(q));
+  $('#grid').innerHTML = list.length ? list.map((d,i) => `
+    <button class="doc fade-in" style="animation-delay:${i*70}ms;animation-fill-mode:backwards" data-name="${d.name}">
+      <span class="photo" style="display:block"><img src="${img(d.img,600)}" alt="${d.name}" loading="lazy"></span>
+      <span class="info"><h3>${d.name}</h3><span>${d.role}</span></span>
+    </button>`).join('') : '<div class="empty">No doctors match your search. Try another name or specialty.</div>';
+}
+$('#chips').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  $$('#chips button').forEach(x => x.classList.toggle('on', x === b));
+  renderDoctors();
+};
+$('#search').oninput = renderDoctors;
+renderDoctors();
+
+const modal = $('#modal');
+$('#grid').onclick = e => {
+  const card = e.target.closest('.doc'); if (!card) return;
+  const d = doctors.find(x => x.name === card.dataset.name);
+  modal.innerHTML = `
+    <button class="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal" style="padding:0">
+      <img src="${img(d.img,600)}" alt="${d.name}">
+      <div style="padding:34px">
+        <h3>${d.name}</h3><p>${d.role}</p>
+        <dl><dt>Experience</dt><dd>${d.years} years</dd><dt>Languages</dt><dd>${d.lang}</dd><dt>Clinic days</dt><dd>${d.days}</dd></dl>
+        <p style="margin-bottom:22px">${d.bio}</p>
+        <button class="btn" data-pick="${d.name}">Book with this doctor</button>
+      </div>
+    </div>`;
+  modal.showModal(); lenis?.stop();
+};
+modal.addEventListener('close', () => lenis?.start());
+modal.onclick = e => {
+  if (e.target === modal || e.target.closest('.close')) modal.close();
+  const pick = e.target.closest('[data-pick]');
+  if (pick) {
+    const d = doctors.find(x => x.name === pick.dataset.pick);
+    modal.close(); lenis?.start();
+    startBooking(d.dept, d.name);
+  }
+};
+
+/* ---------- Booking ---------- */
+const form = $('#form'), sets = $$('fieldset', form), dept = $('#dept'), doctor = $('#doctor'), date = $('#date');
+let step = 0, slot = '';
+
+dept.innerHTML = '<option value="">Select a department</option>' + departments.map(d => `<option>${d.name}</option>`).join('');
+function fillDoctors(){
+  doctor.innerHTML = '<option value="">Select a doctor</option>' + doctors.filter(d => d.dept === dept.value).map(d => `<option>${d.name}</option>`).join('');
+}
+fillDoctors();
+dept.onchange = () => { fillDoctors(); resetSlots(); };
+doctor.onchange = resetSlots;
+
+const iso = d => new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+const later = new Date(); later.setDate(later.getDate() + 90);
+date.min = iso(tomorrow); date.max = iso(later);
+
+const saved = () => { try { return JSON.parse(localStorage.getItem('nb_bookings')) || []; } catch { return []; } };
+
+function resetSlots(){
+  slot = ''; date.value = '';
+  $('#slots').innerHTML = '<small>Pick a date to see times.</small>';
+}
+function setError(input, msg){
+  const box = input.closest('.field');
+  box.classList.toggle('bad', !!msg);
+  $('.err', box).textContent = msg;
+  input.setAttribute('aria-invalid', !!msg);
+  return !msg;
+}
+date.onchange = () => {
+  slot = ''; $('#slotErr').textContent = '';
+  const day = new Date(date.value + 'T12:00').getDay();
+  if (!date.value || date.value < date.min || date.value > date.max || day === 0 || day === 6) {
+    setError(date, 'Choose a weekday within the next 90 days.');
+    $('#slots').innerHTML = '';
+    return;
+  }
+  setError(date, '');
+  const times = ['8:30 AM','9:15 AM','10:00 AM','11:30 AM','1:00 PM','2:15 PM','3:30 PM','4:15 PM'];
+  const seed = [...(doctor.value + date.value)].reduce((a,c) => a + c.charCodeAt(0), 0);
+  const taken = saved().filter(b => b.doctor === doctor.value && b.date === date.value).map(b => b.time);
+  $('#slots').innerHTML = times.map((t,i) => `<button type="button" aria-pressed="false" ${(seed+i*3)%5 === 0 || taken.includes(t) ? 'disabled' : ''}>${t}</button>`).join('');
+};
+$('#slots').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  slot = b.textContent; $('#slotErr').textContent = '';
+  $$('#slots button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+};
+
+const rules = {
+  dept: v => v ? '' : 'Please choose a department.',
+  doctor: v => v ? '' : 'Please choose a doctor.',
+  date: v => v && !$('.err', date.closest('.field')).textContent ? '' : 'Choose a valid weekday.',
+  name: v => v.trim().length >= 2 ? '' : 'Enter your full name.',
+  phone: v => v.replace(/\D/g,'').length >= 7 ? '' : 'Enter a valid phone number.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address.'
+};
+function validate(i){
+  let ok = true;
+  $$('[required]', sets[i]).forEach(el => { if (!setError(el, rules[el.id](el.value))) ok = false; });
+  if (i === 1 && !slot) { $('#slotErr').textContent = 'Please select a time.'; ok = false; }
+  return ok;
+}
+function showStep(i){
+  step = i;
+  sets.forEach((s,n) => s.classList.toggle('on', n === i));
+  $$('.steps li').forEach((li,n) => li.classList.toggle('on', n <= i));
+}
+$$('.next').forEach(b => b.onclick = () => validate(step) && showStep(step + 1));
+$$('.back').forEach(b => b.onclick = () => showStep(step - 1));
+
+form.onsubmit = e => {
+  e.preventDefault();
+  if (step < 2) { if (validate(step)) showStep(step + 1); return; }
+  if (!validate(2)) return;
+  // Demo storage only. A real site must send this to a secure, compliant server.
+  const booking = {doctor: doctor.value, date: date.value, time: slot};
+  try { localStorage.setItem('nb_bookings', JSON.stringify([...saved(), booking])); } catch {}
+  const rows = {
+    Patient: $('#name').value.trim(),
+    Doctor: doctor.value,
+    Department: dept.value,
+    When: new Date(date.value + 'T12:00').toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'}) + ', ' + slot
+  };
+  const dl = $('#summary'); dl.replaceChildren();
+  Object.entries(rows).forEach(([k,v]) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = v; dl.append(dt, dd);
+  });
+  showStep(3);
+  toast('Demo request saved. No real appointment was made.');
+};
+$('#again').onclick = () => { form.reset(); fillDoctors(); resetSlots(); showStep(0); };
+
+function startBooking(department, name = ''){
+  form.reset(); dept.value = department; fillDoctors(); doctor.value = name; resetSlots(); showStep(0);
+  goTo('#book');
+}
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+/* ---------- FAQ and insurance ---------- */
+$('#faqs').innerHTML = faqs.map(([q,a]) => `<div class="faq"><button aria-expanded="false">${q}<i class="fa-solid fa-plus"></i></button><div class="answer"><div><p>${a}</p></div></div></div>`).join('');
+$('#faqs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'));
+};
+
+const plans = ['Aetna','Blue Cross Blue Shield','Cigna','UnitedHealthcare','Humana','Medicare','Medicaid','Kaiser Permanente','Tricare'];
+$('#ins').oninput = e => {
+  const q = e.target.value.trim().toLowerCase();
+  const found = plans.filter(p => p.toLowerCase().includes(q));
+  $('#insResult').textContent = q.length < 2 ? 'We work with most major plans.'
+    : found.length ? `Accepted: ${found.join(', ')}. Please confirm your specific plan with billing.`
+    : 'Not on our list. Call billing at (555) 010-3300 to check.';
+};
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
