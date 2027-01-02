@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northbridge Heart Institute | Advanced Cardiology &amp; Vascular Care</title>
+  <meta name="description"
+    content="Northbridge Heart &amp; Vascular Institute: interventional cardiology, electrophysiology, valve repair, preventive heart screening, and online specialist booking.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0b1f2e;
+      --navy-soft: #133146;
+      --crimson: #b91c2e;
+      --crimson-d: #8f1322;
+      --rose-tint: #fdf2f3;
+      --teal: #0e5a6d;
+      --paper: #f7f6f2;
+      --white: #ffffff;
+      --sand: #ebe7df;
+      --muted: #52636d;
+      --line: #dfe3e6;
+      --ok: #1b7a4b;
+      --warn: #b45309;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(.22, .8, .24, 1);
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --shadow-sm: 0 4px 16px rgba(11, 31, 46, .06);
+      --shadow-md: 0 14px 36px rgba(11, 31, 46, .10);
+      --shadow-lg: 0 24px 60px rgba(11, 31, 46, .14);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--navy);
+      background: var(--paper);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid #e0a53a;
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 300;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -.015em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.8vw, 3.05rem);
+    }
+
+    h3 {
+      font-size: 1.4rem;
+    }
+
+    .wrap {
+      width: min(1200px, 92%);
+      margin: auto;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .head {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .head p {
+      color: var(--muted);
+      max-width: 470px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border: 1px solid var(--crimson);
+      border-radius: var(--r-sm);
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 600;
+      font-size: .94rem;
+      transition: background .25s, border-color .25s, transform .25s var(--ease), box-shadow .25s;
+    }
+
+    .btn:hover {
+      background: var(--crimson-d);
+      border-color: var(--crimson-d);
+      box-shadow: 0 8px 20px rgba(185, 28, 46, .22);
+    }
+
+    .btn:hover i {
+      transform: translateX(4px);
+    }
+
+    .btn i {
+      transition: transform .25s var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(.98);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--line);
+    }
+
+    .btn.ghost:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .btn.light {
+      background: #fff;
+      border-color: #fff;
+      color: var(--navy);
+    }
+
+    .btn.light:hover {
+      background: var(--rose-tint);
+      border-color: var(--rose-tint);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .15);
+    }
+
+    /* Progress & Topbar */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--crimson), #ef4444);
+      transform-origin: left;
+      transform: scaleX(0);
+      will-change: transform;
+      z-index: 250;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: .82rem;
+      padding: 9px 0;
+    }
+
+    .topbar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar a {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .topbar-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f43f5e;
+      animation: pulseRed 2s infinite;
+    }
+
+    @keyframes pulseRed {
+      0% {
+        box-shadow: 0 0 0 0 rgba(244, 63, 94, .65);
+      }
+
+      100% {
+        box-shadow: 0 0 0 9px rgba(244, 63, 94, 0);
+      }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: rgba(255, 255, 255, .98);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow .25s;
+    }
+
+    header.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+      transition: height .3s var(--ease);
+    }
+
+    header.scrolled .nav {
+      height: 66px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      line-height: 1.05;
+      color: var(--navy);
+    }
+
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      flex: none;
+    }
+
+    .logo small {
+      display: block;
+      font: 600 .7rem var(--sans);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-top: 4px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+
+    nav a:not(.btn) {
+      font-size: .92rem;
+      font-weight: 500;
+      padding: 6px 0;
+      color: var(--navy);
+      background: linear-gradient(var(--crimson), var(--crimson)) left bottom/0 2px no-repeat;
+      transition: background-size .3s var(--ease), color .2s;
+    }
+
+    nav a:not(.btn):hover,
+    nav a.active {
+      background-size: 100% 2px;
+      color: var(--crimson);
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      width: 42px;
+      height: 42px;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 0;
+      background: radial-gradient(circle at 18% 20%, #173a52 0%, var(--navy) 62%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      min-height: 640px;
+    }
+
+    .hero-copy {
+      padding: 76px 56px 76px max(4vw, calc((100vw - 1200px) / 2));
+      align-self: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255, 255, 255, .18);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 500;
+      color: #fce7ea;
+      margin-bottom: 22px;
+    }
+
+    .ecg-svg {
+      width: 42px;
+      height: 18px;
+    }
+
+    .ecg-line {
+      stroke: #fb7185;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      animation: ecgTrace 2.8s linear infinite;
+    }
+
+    @keyframes ecgTrace {
+      0% {
+        stroke-dashoffset: 120;
+      }
+
+      65% {
+        stroke-dashoffset: 0;
+      }
+
+      100% {
+        stroke-dashoffset: -120;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4.9vw, 4.4rem);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      color: #fda4af;
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 500px;
+      color: #d4e0e8;
+      font-size: 1.06rem;
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero .ghost {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .36);
+    }
+
+    .hero .ghost:hover {
+      background: #fff;
+      border-color: #fff;
+      color: var(--navy);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .14);
+      max-width: 520px;
+    }
+
+    .hero-metrics strong {
+      display: block;
+      font: 500 1.45rem var(--serif);
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-metrics span {
+      font-size: .78rem;
+      color: #b8cad6;
+    }
+
+    .hero-media {
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+      background: var(--navy-soft);
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11, 31, 46, .36) 0%, rgba(11, 31, 46, .04) 40%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .swiper.heroSwiper {
+      position: absolute;
+      inset: 0;
+    }
+
+    .heroSwiper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .heroSwiper .swiper-slide-active img {
+      animation: zoom 7s ease-out both;
+    }
+
+    @keyframes zoom {
+      from {
+        transform: scale(1.09);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .caption {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      background: rgba(255, 255, 255, .96);
+      color: var(--navy);
+      padding: 13px 20px;
+      border-radius: var(--r-sm);
+      font-size: .86rem;
+      font-weight: 500;
+      z-index: 2;
+      max-width: 78%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .heroSwiper .swiper-pagination {
+      text-align: right;
+      padding-right: 22px;
+      bottom: 26px !important;
+      z-index: 3;
+    }
+
+    .swiper-pagination-bullet {
+      background: #fff !important;
+      opacity: .55;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: var(--crimson) !important;
+      opacity: 1;
+    }
+
+    /* Quick Access Strip */
+    .quick {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quick .wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .quick a {
+      padding: 24px 22px;
+      border-left: 1px solid var(--line);
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      transition: background .25s;
+    }
+
+    .quick a:last-child {
+      border-right: 1px solid var(--line);
+    }
+
+    .quick a:hover {
+      background: var(--rose-tint);
+    }
+
+    .quick-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--rose-tint);
+      color: var(--crimson);
+      display: grid;
+      place-items: center;
+      flex: none;
+      transition: transform .3s var(--ease), background .25s, color .25s;
+    }
+
+    .quick a:hover .quick-icon {
+      transform: translateY(-3px);
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .quick b {
+      display: block;
+      font-size: .95rem;
+    }
+
+    .quick span {
+      font-size: .83rem;
+      color: var(--muted);
+    }
+
+    /* Live Cardiac Triage Board */
+    .er {
+      padding: 58px 0;
+    }
+
+    .er-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .er-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ok);
+      animation: pulseOk 2s infinite;
+    }
+
+    @keyframes pulseOk {
+      0% {
+        box-shadow: 0 0 0 0 rgba(27, 122, 75, .5);
+      }
+
+      100% {
+        box-shadow: 0 0 0 10px rgba(27, 122, 75, 0);
+      }
+    }
+
+    .er-grid small {
+      color: var(--muted);
+      display: block;
+      font-size: .88rem;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .board div {
+      padding: 26px;
+      border-right: 1px solid var(--line);
+    }
+
+    .board div:last-child {
+      border-right: 0;
+    }
+
+    .board strong {
+      display: block;
+      font: 500 2.8rem var(--serif);
+      line-height: 1.08;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .board span.unit {
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .board small {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* Cardiac Programs (Departments) */
+    #departments {
+      background: var(--white);
+    }
+
+    .dept {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tabs button {
+      background: var(--paper);
+      border: 1px solid transparent;
+      border-radius: var(--r-sm);
+      text-align: left;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: .94rem;
+      transition: background .25s, color .25s, transform .25s var(--ease), border-color .25s;
+    }
+
+    .tabs button:hover {
+      border-color: var(--line);
+      transform: translateX(4px);
+    }
+
+    .tabs button[aria-selected="true"] {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      transform: translateX(4px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 32px;
+    }
+
+    .panel img {
+      height: 400px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: var(--r-md);
+      background: var(--sand);
+    }
+
+    .panel h3 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+    }
+
+    .panel p {
+      color: var(--muted);
+    }
+
+    .panel ul {
+      list-style: none;
+      margin: 22px 0 28px;
+    }
+
+    .panel li {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .94rem;
+    }
+
+    .panel li i {
+      color: var(--crimson);
+      font-size: .85rem;
+    }
+
+    .fade-in {
+      animation: fadeUp .5s var(--ease) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Outcomes & Stats */
+    .stats {
+      background: var(--navy);
+      color: #fff;
+      padding: 68px 0;
+    }
+
+    .stats .wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .stats div {
+      border-top: 2px solid rgba(251, 113, 133, .45);
+      padding-top: 18px;
+    }
+
+    .stats strong {
+      font: 400 3.2rem var(--serif);
+      display: block;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats span {
+      color: #cbd5e1;
+      font-size: .88rem;
+    }
+
+    /* Interactive Heart Risk / BP Check */
+    .check-section {
+      background: var(--paper);
+    }
+
+    .check-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bp-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 22px 0 18px;
+    }
+
+    .bp-result {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 28px;
+    }
+
+    .bp-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+    }
+
+    .bp-pill.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .bp-pill.elevated {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .bp-pill.high {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .bp-result h3 {
+      margin-bottom: 8px;
+    }
+
+    .bp-result p {
+      color: var(--muted);
+      font-size: .93rem;
+      margin-bottom: 18px;
+    }
+
+    /* Specialists Grid */
+    #doctors {
+      background: var(--white);
+    }
+
+    .tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chips button {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: .85rem;
+      font-weight: 500;
+      transition: .25s;
+    }
+
+    .chips button:hover {
+      border-color: var(--navy);
+    }
+
+    .chips button.on {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 280px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: .88rem;
+      pointer-events: none;
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 10px 16px 10px 38px;
+      border-radius: var(--r-sm);
+    }
+
+    .search:focus {
+      background: #fff;
+      border-color: var(--navy);
+      outline: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .doc {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      text-align: left;
+      padding: 0;
+      transition: transform .35s var(--ease), box-shadow .35s, border-color .25s;
+    }
+
+    .doc:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .photo {
+      height: 300px;
+      overflow: hidden;
+      background: var(--sand);
+      position: relative;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: saturate(.88);
+      transition: transform .65s var(--ease), filter .35s;
+    }
+
+    .doc:hover img {
+      transform: scale(1.05);
+      filter: saturate(1);
+    }
+
+    .doc-tag {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(11, 31, 46, .9);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 600;
+    }
+
+    .doc .info {
+      display: block;
+      padding: 20px 22px;
+    }
+
+    .doc h3 {
+      margin-bottom: 4px;
+      font-size: 1.32rem;
+    }
+
+    .doc .info span.role {
+      display: block;
+      font-size: .88rem;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .doc .info span.meta {
+      display: block;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .empty {
+      grid-column: 1/-1;
+      padding: 44px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: var(--r-md);
+      color: var(--muted);
+    }
+
+    /* Booking */
+    #book {
+      background: var(--sand);
+    }
+
+    .book {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .book aside p {
+      margin: 16px 0;
+      color: var(--muted);
+    }
+
+    .book-tips {
+      list-style: none;
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+      font-size: .9rem;
+    }
+
+    .book-tips li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .book-tips i {
+      color: var(--crimson);
+      margin-top: 4px;
+    }
+
+    form {
+      background: #fff;
+      padding: 38px;
+      border-radius: var(--r-lg);
+      border-top: 4px solid var(--crimson);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .steps {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .steps li {
+      flex: 1;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 3px solid var(--line);
+      transition: .35s;
+    }
+
+    .steps li.on {
+      border-color: var(--crimson);
+      color: var(--navy);
+    }
+
+    fieldset {
+      border: 0;
+      display: none;
+    }
+
+    fieldset.on {
+      display: block;
+      animation: fadeUp .4s var(--ease) both;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label,
+    .lbl {
+      display: block;
+      font-size: .84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--r-sm);
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .field :is(input, select, textarea):focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(11, 31, 46, .10);
+      outline: 0;
+    }
+
+    .field.bad :is(input, select) {
+      border-color: var(--crimson);
+    }
+
+    .err {
+      color: var(--crimson);
+      font-size: .8rem;
+      min-height: 18px;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .slots button {
+      padding: 10px 8px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--r-sm);
+      font-size: .85rem;
+      font-weight: 500;
+      transition: .2s;
+    }
+
+    .slots button:hover:not(:disabled),
+    .slots button.on {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .slots button:disabled {
+      opacity: .35;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .form-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    dt {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    dd {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    /* Testimonials */
+    .quotes {
+      background: var(--paper);
+    }
+
+    .quotes .swiper {
+      padding-bottom: 48px;
+    }
+
+    .quotes blockquote {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      font: italic 400 clamp(1.35rem, 2.5vw, 2rem)/1.42 var(--serif);
+    }
+
+    .quotes cite {
+      display: block;
+      font: 600 .88rem var(--sans);
+      font-style: normal;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    .quotes .swiper-pagination-bullet {
+      background: var(--navy) !important;
+      opacity: .25;
+    }
+
+    .quotes .swiper-pagination-bullet-active {
+      background: var(--crimson) !important;
+      opacity: 1;
+    }
+
+    /* Visit & FAQ */
+    #visit {
+      background: #fff;
+    }
+
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .faq {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq button {
+      width: 100%;
+      background: none;
+      border: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 19px 0;
+      text-align: left;
+      font-weight: 600;
+      font-size: .98rem;
+    }
+
+    .faq button i {
+      color: var(--crimson);
+      transition: transform .3s var(--ease);
+    }
+
+    .faq.open button i {
+      transform: rotate(45deg);
+    }
+
+    .answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows .35s var(--ease), visibility .35s;
+    }
+
+    .answer>div {
+      overflow: hidden;
+    }
+
+    .answer p {
+      padding-bottom: 18px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .faq.open .answer {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+
+    .visit-img {
+      height: 270px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: var(--r-md);
+      background: var(--sand);
+    }
+
+    .insure {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 28px;
+      margin-top: 24px;
+    }
+
+    .insure input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--r-sm);
+      background: #fff;
+      margin: 12px 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 70px 0 28px;
+      font-size: .91rem;
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    footer h4 {
+      color: #fff;
+      margin-bottom: 14px;
+      font-size: .95rem;
+    }
+
+    footer li {
+      list-style: none;
+      margin-bottom: 8px;
+    }
+
+    footer a {
+      transition: color .2s;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    .legal {
+      border-top: 1px solid rgba(255, 255, 255, .14);
+      margin-top: 44px;
+      padding-top: 22px;
+      font-size: .8rem;
+      color: #94a3b8;
+    }
+
+    /* Dialog, Toast, Back-to-top */
+    dialog {
+      margin: auto;
+      border: 0;
+      border-radius: var(--r-lg);
+      width: min(760px, 92vw);
+      max-height: 90vh;
+      padding: 0;
+      color: var(--navy);
+      box-shadow: var(--shadow-lg);
+    }
+
+    dialog[open] {
+      animation: fadeUp .35s var(--ease);
+    }
+
+    dialog::backdrop {
+      background: rgba(8, 22, 34, .72);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .modal img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      object-position: top;
+      background: var(--sand);
+    }
+
+    .modal-body {
+      padding: 34px;
+    }
+
+    .close {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 150px);
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: var(--r-sm);
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      visibility: hidden;
+      transition: .4s var(--ease);
+      width: max-content;
+      max-width: 92vw;
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      visibility: visible;
+    }
+
+    #top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+      z-index: 90;
+    }
+
+    #top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .5s var(--ease), transform .5s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media(max-width:960px) {
+      .burger {
+        display: grid;
+        place-items: center;
+      }
+
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        transition: .35s var(--ease);
+      }
+
+      nav ul {
+        flex-direction: column;
+        overflow: hidden;
+        min-height: 0;
+        gap: 16px;
+      }
+
+      nav.open {
+        grid-template-rows: 1fr;
+        visibility: visible;
+        padding: 20px 0 24px;
+      }
+
+      .hero-grid,
+      .head,
+      .er-grid,
+      .dept,
+      .panel,
+      .check-card,
+      .book,
+      .visit {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 58px 4%;
+      }
+
+      .grid,
+      .quick .wrap,
+      .stats .wrap,
+      .foot {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width:600px) {
+      section {
+        padding: 70px 0;
+      }
+
+      .grid,
+      .quick .wrap,
+      .row,
+      .bp-inputs,
+      .board,
+      .foot,
+      .modal {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .board div {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .board div:last-child {
+        border-bottom: 0;
+      }
+
+      .slots {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .topbar span.addr {
+        display: none;
+      }
+
+      form,
+      .check-card,
+      .panel {
+        padding: 24px;
+      }
+
+      .modal img {
+        height: 260px;
+        min-height: 0;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="progress" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span class="addr"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>&nbsp; 400 Heart Center Way,
+        Northbridge</span>
+      <div class="topbar-alert">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>24/7 Cardiac Chest Pain Center: <a href="tel:+15550100911">(555) 010-0911</a></span>
+      </div>
+    </div>
+  </div>
+
+  <header id="header">
+    <div class="wrap nav">
+      <a href="#home" class="logo">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="10" fill="#0b1f2e" />
+          <path d="M22 33.5s-10.5-6.6-10.5-14.2a6 6 0 0 1 10.5-4 6 6 0 0 1 10.5 4c0 7.6-10.5 14.2-10.5 14.2Z"
+            fill="#b91c2e" />
+          <path d="M12.5 21.5h4.5l2-4.5 3 9 2.5-6.5 1.8 2h5.2" stroke="#fff" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>Northbridge<small>Heart &amp; Vascular Institute</small></div>
+      </a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i
+          class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <nav id="menu" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#departments">Heart Programs</a></li>
+          <li><a href="#heart-check">BP Check</a></li>
+          <li><a href="#doctors">Cardiologists</a></li>
+          <li><a href="#visit">Patient Guide</a></li>
+          <li><a class="btn" href="#book">Book Consult</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge intro">
+            <svg class="ecg-svg" viewBox="0 0 60 22" aria-hidden="true">
+              <path class="ecg-line" d="M2 12h12l4-8 5 15 4-11 3 4h28" />
+            </svg>
+            <span>24/7 Level I Cardiac &amp; Cath Lab</span>
+          </div>
+          <h1 class="intro">Precision heart care, from specialists who <em>know your story.</em></h1>
+          <p class="intro">Northbridge Heart &amp; Vascular Institute pairs minimally invasive cardiac technology with
+            board-certified cardiologists for prevention, rhythm care, and complex valve repair.</p>
+          <div class="actions intro">
+            <a href="#book" class="btn light">Book a Cardiology Visit <i class="fa-solid fa-arrow-right"
+                aria-hidden="true"></i></a>
+            <a href="#doctors" class="btn ghost">Meet Our Cardiologists</a>
+          </div>
+          <div class="hero-metrics intro">
+            <div><strong>&lt; 35 min</strong><span>Avg. door-to-balloon time</span></div>
+            <div><strong>98.4%</strong><span>Patient trust score</span></div>
+            <div><strong>24 / 7</strong><span>On-site cath lab team</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="swiper heroSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img
+                  src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=1200&q=80"
+                  alt="Cardiologist reviewing heart diagnostics">
+                <div class="caption">Non-invasive echocardiography &amp; stress lab</div>
+              </div>
+              <div class="swiper-slide"><img
+                  src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&q=80"
+                  alt="Cardiac surgical team in operating suite">
+                <div class="caption">Interventional &amp; structural heart teams on call 24/7</div>
+              </div>
+              <div class="swiper-slide"><img
+                  src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1200&q=80"
+                  alt="Northbridge Heart Institute main pavilion">
+                <div class="caption">Dedicated Cardiac Care Pavilion, 400 Heart Center Way</div>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick">
+      <div class="wrap">
+        <a href="#book">
+          <span class="quick-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+          <div><b>Cardiac Consult</b><span>New patient &amp; second opinions</span></div>
+        </a>
+        <a href="#doctors">
+          <span class="quick-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span>
+          <div><b>Find a Specialist</b><span>Filter by heart subspecialty</span></div>
+        </a>
+        <a href="#heart-check">
+          <span class="quick-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+          <div><b>BP &amp; Pulse Check</b><span>Instant AHA category guide</span></div>
+        </a>
+        <a href="#visit">
+          <span class="quick-icon"><i class="fa-solid fa-file-shield" aria-hidden="true"></i></span>
+          <div><b>Insurance</b><span>Verify cardiac plan coverage</span></div>
+        </a>
+      </div>
+    </div>
+
+    <section class="er">
+      <div class="wrap er-grid reveal">
+        <div>
+          <div class="er-head">
+            <span class="dot" aria-hidden="true"></span>
+            <h3>Live Cardiac Access</h3>
+          </div>
+          <small>Sample wait estimates. Updated <span id="updated"></span>. Experiencing chest pain or shortness of
+            breath? Call 911 immediately.</small>
+        </div>
+        <div class="board">
+          <div><span class="unit">Urgent Triage</span><strong id="w0">14</strong><small>min, Chest Pain ER</small></div>
+          <div><span class="unit">Diagnostics</span><strong id="w1">18</strong><small>min, Walk-in ECG &amp;
+              Labs</small></div>
+          <div><span class="unit">Cath Lab</span><strong id="w2">2</strong><small>teams ready 24/7</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments">
+      <div class="wrap">
+        <div class="head reveal">
+          <div>
+            <span class="eyebrow">Cardiac Subspecialties</span>
+            <h2>Comprehensive care for every beat</h2>
+          </div>
+          <p>Your ECGs, echocardiograms, cath lab films, and cardiologists stay unified under one coordinated heart
+            team.</p>
+        </div>
+        <div class="dept reveal">
+          <div class="tabs" role="tablist" aria-label="Cardiac subspecialties" id="tabs"></div>
+          <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap">
+        <div><strong data-count="1984" data-from="1950">1984</strong><span>Year our Heart Center was founded</span>
+        </div>
+        <div><strong data-count="14200">14,200</strong><span>Cardiac procedures performed annually</span></div>
+        <div><strong data-count="46">46</strong><span>Board-certified heart specialists</span></div>
+        <div><strong data-count="98">98</strong><span>Percent survival in complex valve repair</span></div>
+      </div>
+    </div>
+
+    <section class="check-section" id="heart-check">
+      <div class="wrap">
+        <div class="check-card reveal">
+          <div>
+            <span class="eyebrow">Preventive Screening</span>
+            <h2>Quick Blood Pressure &amp; Pulse Check</h2>
+            <p style="color:var(--muted);margin-top:12px">Enter a recent cuff reading to see how it aligns with standard
+              American Heart Association categories. This educational check does not replace medical advice.</p>
+            <div class="bp-inputs">
+              <div class="field" style="margin:0">
+                <label for="sys">Systolic (top)</label>
+                <input id="sys" type="number" min="60" max="260" value="118">
+              </div>
+              <div class="field" style="margin:0">
+                <label for="dia">Diastolic (bottom)</label>
+                <input id="dia" type="number" min="40" max="160" value="76">
+              </div>
+              <div class="field" style="margin:0">
+                <label for="hr">Heart Rate (bpm)</label>
+                <input id="hr" type="number" min="35" max="220" value="68">
+              </div>
+            </div>
+          </div>
+          <div class="bp-result" id="bpResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctors">
+      <div class="wrap">
+        <div class="head reveal">
+          <div>
+            <span class="eyebrow">Cardiology Faculty</span>
+            <h2>Meet our heart specialists</h2>
+          </div>
+          <p>Select a physician to view fellowship training, languages spoken, and clinic availability.</p>
+        </div>
+        <div class="tools reveal">
+          <div class="chips" id="chips"></div>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input class="search" id="search" type="search" placeholder="Search doctor or subspecialty"
+              aria-label="Search cardiologists">
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap book">
+        <aside class="reveal">
+          <span class="eyebrow">Appointments</span>
+          <h2>Schedule a cardiac consultation</h2>
+          <p>Book an outpatient evaluation, echo/stress review, or second opinion in three quick steps.</p>
+          <ul class="book-tips">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Same-week preventive and post-discharge
+                slots available</span></li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Bring prior ECGs, stent cards, and your
+                current medication list</span></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Cardiac Scheduling Desk: (555) 010-2200,
+                Mon–Fri
+                7 am to 7 pm</span></li>
+          </ul>
+        </aside>
+
+        <form id="form" class="reveal" novalidate>
+          <ol class="steps">
+            <li class="on">1. Specialty</li>
+            <li>2. Time</li>
+            <li>3. Patient Info</li>
+          </ol>
+
+          <fieldset class="on">
+            <div class="field"><label for="dept">Cardiac Program</label><select id="dept" required></select><span
+                class="err"></span></div>
+            <div class="field"><label for="doctor">Heart Specialist</label><select id="doctor" required></select><span
+                class="err"></span></div>
+            <div class="form-nav"><span></span><button type="button" class="btn next">Continue <i
+                  class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+          </fieldset>
+
+          <fieldset>
+            <div class="field"><label for="date">Preferred Date (weekdays)</label><input type="date" id="date"
+                required><span class="err"></span></div>
+            <span class="lbl">Available clinic times</span>
+            <div class="slots" id="slots"><small>Pick a date to see available times.</small></div>
+            <span class="err" id="slotErr"></span>
+            <div class="form-nav"><button type="button" class="btn ghost back">Back</button><button type="button"
+                class="btn next">Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+          </fieldset>
+
+          <fieldset>
+            <div class="row">
+              <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required><span
+                  class="err"></span></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"
+                  required><span class="err"></span></div>
+            </div>
+            <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email"
+                required><span class="err"></span></div>
+            <div class="field"><label for="note">Symptoms or reason for visit (optional)</label><textarea id="note"
+                rows="3"
+                placeholder="e.g., annual checkup, palpitations, elevated blood pressure, echo referral"></textarea>
+            </div>
+            <div class="form-nav"><button type="button" class="btn ghost back">Back</button><button class="btn"
+                type="submit">Request Consultation</button></div>
+          </fieldset>
+
+          <fieldset id="done">
+            <h3><i class="fa-solid fa-circle-check" style="color:var(--ok)" aria-hidden="true"></i> Consultation request
+              received</h3>
+            <dl id="summary"></dl>
+            <button type="button" class="btn ghost" id="again">Book another visit</button>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <section class="quotes">
+      <div class="wrap reveal">
+        <div class="swiper quoteSwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <blockquote>“Dr. Marsh sketched my coronary artery on paper so my wife and I understood the stent plan
+                before I even entered the cath lab.”<cite>Robert H., Interventional Cardiology Patient</cite>
+              </blockquote>
+            </div>
+            <div class="swiper-slide">
+              <blockquote>“After years of unpredictable atrial fibrillation, my ablation team gave me my energy—and
+                peace of mind—back.”<cite>Denise K., Electrophysiology Patient</cite></blockquote>
+            </div>
+            <div class="swiper-slide">
+              <blockquote>“Going home two days after a minimally invasive TAVR valve replacement felt nothing short of
+                extraordinary.”<cite>Arthur M., Structural Heart Patient</cite></blockquote>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap visit">
+        <div class="reveal">
+          <span class="eyebrow">Patient &amp; Visitor Guide</span>
+          <h2 style="margin-bottom:26px">Preparing for your cardiac visit</h2>
+          <div id="faqs"></div>
+        </div>
+        <div class="reveal">
+          <img class="visit-img" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=900&q=80"
+            alt="Northbridge Heart Institute recovery suite corridor">
+          <div class="insure">
+            <h3>Is your insurance accepted?</h3>
+            <input id="ins" placeholder="Type your insurer, e.g. Aetna or Medicare" aria-label="Insurer name">
+            <p id="insResult" aria-live="polite">We accept most major commercial plans and Medicare.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <h3 style="color:#fff;margin-bottom:10px">Northbridge Heart Institute</h3>
+          <p>400 Heart Center Way<br>Northbridge<br>Valet &amp; free Garage B parking for cardiac patients</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+15550100911">Chest Pain ER: (555) 010-0911</a></li>
+            <li><a href="tel:+15550102200">Cardiology Desk: (555) 010-2200</a></li>
+            <li><a href="mailto:heartcare@northbridge.example">heartcare@northbridge.example</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#departments">Heart Programs</a></li>
+            <li><a href="#heart-check">BP &amp; Pulse Check</a></li>
+            <li><a href="#doctors">Cardiologists</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <ul>
+            <li>Cardiac ER &amp; Cath Lab: 24/7</li>
+            <li>Outpatient Clinics: Mon–Fri, 8–5</li>
+            <li>Echo &amp; Stress Lab: Mon–Sat, 7–6</li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">© <span id="year"></span> Northbridge Heart &amp; Vascular Institute. Demonstration website
+        with
+        fictional physicians and clinical figures.</div>
+    </div>
+  </footer>
+
+  <dialog id="modal" aria-label="Cardiologist profile"></dialog>
+  <div id="toast" role="status"></div>
+  <button id="top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const img = (id, w = 700) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80`;
+
+    /* ---------- Cardiac Subspecialties & Faculty ---------- */
+    const departments = [
+      {
+        name: 'Interventional Cardiology',
+        img: '1579684385127-1ef15d508118',
+        title: '24/7 Coronary & Cath Lab Care',
+        text: 'Rapid, radial-first catheterization and complex stenting designed to restore blood flow with minimal recovery time.',
+        list: ['24/7 STEMI emergency angioplasty', 'Radial-artery catheterization suites', 'Intravascular ultrasound (IVUS) & FFR']
+      },
+      {
+        name: 'Electrophysiology',
+        img: '1628348068343-c6a848d2b6dd',
+        title: 'Heart Rhythm & Arrhythmia Center',
+        text: 'Targeted mapping and ablation for atrial fibrillation, plus next-generation pacemakers and implanted defibrillators.',
+        list: ['3D mapping & pulsed-field AFib ablation', 'Leadless pacemakers & ICD clinic', 'Remote telemetry & Holter monitoring']
+      },
+      {
+        name: 'Structural Heart',
+        img: '1551190822-a9333d879b1f',
+        title: 'Minimally Invasive Valve Repair',
+        text: 'Multidisciplinary valve heart teams performing catheter-based valve replacement without open-chest surgery.',
+        list: ['TAVR aortic valve replacement', 'Transcatheter mitral & tricuspid repair', 'PFO, ASD & Watchman closure']
+      },
+      {
+        name: 'Heart Failure',
+        img: '1538108149393-fbbd81895907',
+        title: 'Advanced Heart Failure & Recovery',
+        text: 'Personalized medication optimization, pulmonary pressure monitoring, and bridge-to-recovery therapies.',
+        list: ['Guideline-directed therapy titration', 'Cardiopulmonary exercise (CPET) lab', 'Mechanical circulatory support clinic']
+      },
+      {
+        name: 'Preventive Cardiology',
+        img: '1576091160550-2173dba999ef',
+        title: 'Prevention, Lipidology & Rehab',
+        text: 'Early risk detection using coronary calcium scoring, advanced lipid panels, and medically supervised cardiac rehab.',
+        list: ['Coronary artery calcium (CAC) CT', 'ApoB, Lp(a) & genetic lipid screening', 'Phase II supervised cardiac rehabilitation']
+      }
+    ];
+
+    const doctors = [
+      {
+        name: 'Dr. Elena Marsh, MD, FACC',
+        dept: 'Interventional Cardiology',
+        role: 'Director, Interventional Cardiology',
+        img: '1559839734-2b71ea197ec2',
+        years: 16,
+        lang: 'English, Spanish',
+        days: 'Mon, Wed, Thu',
+        bio: 'Leads the 24/7 radial-first cardiac cath lab and directs Northbridge’s Women’s Coronary Microvascular Program.'
+      },
+      {
+        name: 'Dr. Samuel Okafor, MD, FHRS',
+        dept: 'Electrophysiology',
+        role: 'Chief of Cardiac Electrophysiology',
+        img: '1612349317150-e413f6a5b16d',
+        years: 13,
+        lang: 'English, Igbo',
+        days: 'Tue, Thu',
+        bio: 'Specializes in pulsed-field AFib ablation, ventricular arrhythmia mapping, and leadless pacemaker implantation.'
+      },
+      {
+        name: 'Dr. Priya Raman, MD, FACC',
+        dept: 'Preventive Cardiology',
+        role: 'Preventive Cardiologist & Lipidologist',
+        img: '1594824476967-48c8b964273f',
+        years: 10,
+        lang: 'English, Hindi, Tamil',
+        days: 'Mon to Fri',
+        bio: 'Focuses on inherited cholesterol disorders, coronary calcium risk stratification, and personalized cardiac rehab.'
+      },
+      {
+        name: 'Dr. Thomas Reyes, MD, FACC',
+        dept: 'Structural Heart',
+        role: 'Structural Heart & Valve Specialist',
+        img: '1622253692010-333f2da6031d',
+        years: 15,
+        lang: 'English, Tagalog',
+        days: 'Mon, Tue, Fri',
+        bio: 'Co-leads the multidisciplinary valve team performing TAVR and transcatheter mitral valve repair.'
+      },
+      {
+        name: 'Dr. Hannah Lindqvist, MD, PhD',
+        dept: 'Heart Failure',
+        role: 'Advanced Heart Failure Cardiologist',
+        img: '1651008376811-b90baee60c1f',
+        years: 12,
+        lang: 'English, Swedish',
+        days: 'Wed, Fri',
+        bio: 'Directs the heart failure recovery clinic and oversees cardiopulmonary exercise testing and cardiomyopathy care.'
+      },
+      {
+        name: 'Dr. Marcus Bell, MD, FACC',
+        dept: 'Interventional Cardiology',
+        role: 'Senior Cardiothoracic & Vascular Specialist',
+        img: '1537368910025-700350fe46c7',
+        years: 21,
+        lang: 'English',
+        days: 'Tue, Wed',
+        bio: 'Specializes in complex multivessel coronary disease, hybrid revascularization, and resident cardiology training.'
+      }
+    ];
+
+    const faqs = [
+      ['What should I bring to a cardiology appointment?', 'Bring a photo ID, insurance card, your current medication bottles or list, any implanted device ID card, and recent ECG or lab records.'],
+      ['Do I need to fast before an echocardiogram or stress test?', 'A standard resting echocardiogram needs no fasting. For a nuclear or exercise stress test, avoid caffeine for 24 hours and eat only a light meal unless instructed otherwise.'],
+      ['How quickly can I be seen for new palpitations or high blood pressure?', 'We reserve same-week outpatient consultations and offer walk-in 12-lead ECGs. Call 911 immediately for acute chest pain, fainting, or shortness of breath.'],
+      ['Where do cardiac patients park?', 'Valet drop-off is available at the Cardiac Pavilion entrance on 400 Heart Center Way, with free patient parking in Garage B.']
+    ];
+
+    /* Broken photo fallback */
+    document.addEventListener('error', e => {
+      if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden';
+    }, true);
+
+    /* ---------- Smooth anchor scrolling & libraries ---------- */
+    function goTo(target) {
+      const el = $(target);
+      if (!el) return;
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: calm ? 'auto' : 'smooth' });
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      e.preventDefault();
+      closeMenu();
+      goTo(a.getAttribute('href'));
+    });
+
+    if (window.Swiper) {
+      new Swiper('.heroSwiper', { effect: 'fade', fadeEffect: { crossFade: true }, loop: true, speed: 1200, autoplay: calm ? false : { delay: 5500 }, pagination: { el: '.heroSwiper .swiper-pagination', clickable: true } });
+      new Swiper('.quoteSwiper', { loop: true, speed: 800, autoHeight: true, autoplay: calm ? false : { delay: 6500, pauseOnMouseEnter: true }, pagination: { el: '.quoteSwiper .swiper-pagination', clickable: true } });
+    }
+    if (window.gsap && !calm) gsap.from('.intro', { y: 34, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out' });
+
+    /* ---------- Header, menu, progress (rAF-throttled, zero scroll layout thrashing) ---------- */
+    const burger = $('.burger'), menu = $('#menu');
+    function setMenu(open) {
+      menu.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+      burger.innerHTML = `<i class="fa-solid fa-${open ? 'xmark' : 'bars'}" aria-hidden="true"></i>`;
+    }
+    const closeMenu = () => setMenu(false);
+    burger.onclick = () => setMenu(!menu.classList.contains('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
+
+    const progressEl = $('#progress'), headerEl = $('#header'), topBtn = $('#top');
+    const navLinks = $$('nav a:not(.btn)');
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    let scrollTicking = false;
+
+    function updateMaxScroll() {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    }
+    if (window.ResizeObserver) new ResizeObserver(updateMaxScroll).observe(document.body);
+    addEventListener('resize', updateMaxScroll, { passive: true });
+
+    function updateScrollUI() {
+      scrollTicking = false;
+      const y = scrollY;
+      progressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll))})`;
+      headerEl.classList.toggle('scrolled', y > 50);
+      topBtn.classList.toggle('show', y > 650);
+    }
+    addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollUI);
+      }
+    }, { passive: true });
+    updateScrollUI();
+    topBtn.onclick = () => goTo('#home');
+
+    const navSpy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const hash = '#' + e.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.hash === hash));
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    $$('main section[id], footer[id]').forEach(s => navSpy.observe(s));
+
+    /* ---------- Reveal & counters ---------- */
+    const revealer = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+    }), { threshold: .1 });
+    $$('.reveal').forEach(el => revealer.observe(el));
+
+    const counter = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      counter.unobserve(e.target);
+      const end = +e.target.dataset.count, from = +(e.target.dataset.from || 0), start = performance.now();
+      (function tick(now) {
+        const p = calm ? 1 : Math.min(Math.max((now - start) / 1500, 0), 1);
+        const v = Math.round(from + (end - from) * (1 - Math.pow(1 - p, 3)));
+        e.target.textContent = end === 1984 ? v : v.toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    }), { threshold: .55 });
+    $$('[data-count]').forEach(el => counter.observe(el));
+
+    /* ---------- Live Cardiac Access (simulated) ---------- */
+    function updateWaits() {
+      [[10, 24], [12, 26], [2, 3]].forEach(([min, max], i) => {
+        const el = $('#w' + i);
+        const delta = i === 2 ? 0 : Math.floor(Math.random() * 5) - 2;
+        const next = Math.min(max, Math.max(min, +el.textContent + delta));
+        el.textContent = next;
+        el.classList.remove('fade-in'); void el.offsetWidth; el.classList.add('fade-in');
+      });
+      $('#updated').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+    updateWaits();
+    setInterval(updateWaits, 15000);
+
+    /* ---------- Cardiac Subspecialties Tabs ---------- */
+    const tabs = $('#tabs');
+    tabs.innerHTML = departments.map((d, i) =>
+      `<button role="tab" id="tab-${i}" aria-controls="panel" aria-selected="${i === 0}" data-i="${i}">${d.name}<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>`
+    ).join('');
+
+    function showDept(i) {
+      const d = departments[i];
+      $$('button', tabs).forEach((b, n) => {
+        b.setAttribute('aria-selected', n === i);
+        b.tabIndex = n === i ? 0 : -1;
+      });
+      const panel = $('#panel');
+      panel.setAttribute('aria-labelledby', `tab-${i}`);
+      panel.innerHTML = `
+        <div class="fade-in">
+          <h3>${d.title}</h3>
+          <p>${d.text}</p>
+          <ul>${d.list.map(x => `<li><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span>${x}</span></li>`).join('')}</ul>
+          <button class="btn" data-book="${d.name}">Book ${d.name} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+        <img class="fade-in" src="${img(d.img)}" alt="${d.name} care">`;
+    }
+    tabs.onclick = e => { const b = e.target.closest('button'); if (b) showDept(+b.dataset.i); };
+    tabs.onkeydown = e => {
+      const list = $$('button', tabs);
+      const cur = list.indexOf(document.activeElement);
+      if (cur === -1) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = (cur + 1) % list.length;
+        list[next].focus(); showDept(next);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = (cur - 1 + list.length) % list.length;
+        list[prev].focus(); showDept(prev);
+      }
+    };
+    $('#panel').onclick = e => { const b = e.target.closest('[data-book]'); if (b) startBooking(b.dataset.book); };
+    showDept(0);
+
+    /* ---------- Blood Pressure & Pulse Check ---------- */
+    function evaluateBP() {
+      const s = +$('#sys').value || 0;
+      const d = +$('#dia').value || 0;
+      const hr = +$('#hr').value || 0;
+      let cls = 'ok', label = 'Normal Blood Pressure', msg = 'Within typical resting range (< 120 / 80 mmHg). Maintain heart-healthy habits and routine annual checkups.';
+      let targetDept = 'Preventive Cardiology';
+
+      if (s >= 180 || d >= 120) {
+        cls = 'high'; label = 'Hypertensive Crisis Range';
+        msg = 'Readings at or above 180/120 mmHg require urgent evaluation—especially with chest pain, headache, or shortness of breath.';
+        targetDept = 'Interventional Cardiology';
+      } else if (s >= 140 || d >= 90) {
+        cls = 'high'; label = 'Stage 2 High Blood Pressure';
+        msg = 'Consistently elevated pressure increases cardiac workload. A preventive cardiology consultation is recommended.';
+      } else if ((s >= 130 && s <= 139) || (d >= 80 && d <= 89)) {
+        cls = 'elevated'; label = 'Stage 1 Hypertension';
+        msg = 'Modestly elevated blood pressure. Lifestyle coaching and home cuff tracking can help lower long-term cardiac risk.';
+      } else if (s >= 120 && s <= 129 && d < 80) {
+        cls = 'elevated'; label = 'Elevated Blood Pressure';
+        msg = 'Slightly above optimal range. Reducing sodium and scheduling a preventive review can keep it on track.';
+      } else if (s < 90 || d < 60) {
+        cls = 'elevated'; label = 'Low Blood Pressure Range';
+        msg = 'Below 90/60 mmHg. If paired with dizziness or fatigue, consult a cardiologist.';
+      }
+
+      const hrNote = hr > 100
+        ? ' Resting heart rate is above 100 bpm (tachycardia range)—consider an electrophysiology review if persistent.'
+        : (hr > 0 && hr < 50 ? ' Resting heart rate is below 50 bpm (bradycardia range unless athletic).' : ' Resting pulse is within normal range (60–100 bpm).');
+
+      $('#bpResult').innerHTML = `
+        <span class="bp-pill ${cls}">${label}</span>
+        <h3>${s || '--'} / ${d || '--'} mmHg &bull; ${hr || '--'} bpm</h3>
+        <p>${msg}${hrNote}</p>
+        <button type="button" class="btn ghost" id="bpBookBtn">Book ${targetDept} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`;
+      $('#bpBookBtn').onclick = () => startBooking(targetDept);
+    }
+    ['#sys', '#dia', '#hr'].forEach(id => $(id).addEventListener('input', evaluateBP));
+    evaluateBP();
+
+    /* ---------- Cardiologists Grid & Modal ---------- */
+    let filter = 'All';
+    $('#chips').innerHTML = ['All', ...departments.map(d => d.name)].map(n =>
+      `<button class="${n === 'All' ? 'on' : ''}" data-f="${n}">${n}</button>`
+    ).join('');
+
+    function renderDoctors() {
+      const q = $('#search').value.trim().toLowerCase();
+      const list = doctors.filter(d => (filter === 'All' || d.dept === filter) && `${d.name} ${d.dept} ${d.role}`.toLowerCase().includes(q));
+      $('#grid').innerHTML = list.length ? list.map((d, i) => `
+        <button class="doc fade-in" style="animation-delay:${i * 60}ms;animation-fill-mode:backwards" data-name="${d.name}">
+          <span class="photo" style="display:block">
+            <img src="${img(d.img, 600)}" alt="${d.name}" loading="lazy">
+            <span class="doc-tag">${d.dept}</span>
+          </span>
+          <span class="info">
+            <h3>${d.name}</h3>
+            <span class="role">${d.role}</span>
+            <span class="meta">${d.years} yrs experience &bull; ${d.days}</span>
+          </span>
+        </button>`).join('')
+        : '<div class="empty">No heart specialists match your search. Try another name or subspecialty.</div>';
+    }
+    $('#chips').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      filter = b.dataset.f;
+      $$('#chips button').forEach(x => x.classList.toggle('on', x === b));
+      renderDoctors();
+    };
+    $('#search').oninput = renderDoctors;
+    renderDoctors();
+
+    const modal = $('#modal');
+    $('#grid').onclick = e => {
+      const card = e.target.closest('.doc'); if (!card) return;
+      const d = doctors.find(x => x.name === card.dataset.name);
+      modal.innerHTML = `
+        <button class="close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <div class="modal">
+          <img src="${img(d.img, 600)}" alt="${d.name}">
+          <div class="modal-body">
+            <span class="eyebrow">${d.dept}</span>
+            <h3>${d.name}</h3>
+            <p style="color:var(--crimson);font-weight:600;margin-top:4px">${d.role}</p>
+            <dl><dt>Experience</dt><dd>${d.years} years</dd><dt>Languages</dt><dd>${d.lang}</dd><dt>Clinic days</dt><dd>${d.days}</dd></dl>
+            <p style="margin-bottom:22px;color:var(--muted)">${d.bio}</p>
+            <button class="btn" data-pick="${d.name}">Book with ${d.name.split(',')[0]}</button>
+          </div>
+        </div>`;
+      modal.showModal();
+    };
+    modal.onclick = e => {
+      if (e.target === modal || e.target.closest('.close')) modal.close();
+      const pick = e.target.closest('[data-pick]');
+      if (pick) {
+        const d = doctors.find(x => x.name === pick.dataset.pick);
+        modal.close();
+        startBooking(d.dept, d.name);
+      }
+    };
+
+    /* ---------- 3-Step Cardiac Booking ---------- */
+    const form = $('#form'), sets = $$('fieldset', form), dept = $('#dept'), doctor = $('#doctor'), date = $('#date');
+    let step = 0, slot = '';
+
+    dept.innerHTML = '<option value="">Select a cardiac program</option>' + departments.map(d => `<option>${d.name}</option>`).join('');
+    function fillDoctors() {
+      doctor.innerHTML = '<option value="">Select a heart specialist</option>' + doctors.filter(d => d.dept === dept.value).map(d => `<option>${d.name}</option>`).join('');
+    }
+    fillDoctors();
+    dept.onchange = () => { fillDoctors(); resetSlots(); setError(dept, ''); };
+    doctor.onchange = () => { resetSlots(); setError(doctor, ''); };
+
+    const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    const later = new Date(); later.setDate(later.getDate() + 90);
+    date.min = iso(tomorrow); date.max = iso(later);
+
+    const saved = () => { try { return JSON.parse(localStorage.getItem('nb_heart_bookings')) || []; } catch { return []; } };
+
+    function resetSlots() {
+      slot = ''; date.value = '';
+      $('#slots').innerHTML = '<small>Pick a date to see available times.</small>';
+      $('#slotErr').textContent = '';
+    }
+    function setError(input, msg) {
+      const box = input.closest('.field');
+      box.classList.toggle('bad', !!msg);
+      $('.err', box).textContent = msg;
+      input.setAttribute('aria-invalid', !!msg);
+      return !msg;
+    }
+
+    date.onchange = () => {
+      slot = ''; $('#slotErr').textContent = '';
+      const day = new Date(date.value + 'T12:00').getDay();
+      if (!date.value || date.value < date.min || date.value > date.max || day === 0 || day === 6) {
+        setError(date, 'Choose a weekday within the next 90 days.');
+        $('#slots').innerHTML = '';
+        return;
+      }
+      setError(date, '');
+      const times = ['8:30 AM', '9:15 AM', '10:00 AM', '11:30 AM', '1:00 PM', '2:15 PM', '3:30 PM', '4:15 PM'];
+      const seed = [...(doctor.value + date.value)].reduce((a, c) => a + c.charCodeAt(0), 0);
+      const taken = saved().filter(b => b.doctor === doctor.value && b.date === date.value).map(b => b.time);
+      $('#slots').innerHTML = times.map((t, i) => `<button type="button" aria-pressed="false" ${(seed + i * 3) % 5 === 0 || taken.includes(t) ? 'disabled' : ''}>${t}</button>`).join('');
+    };
+    $('#slots').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      slot = b.textContent; $('#slotErr').textContent = '';
+      $$('#slots button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    };
+
+    const rules = {
+      dept: v => v ? '' : 'Please choose a cardiac program.',
+      doctor: v => v ? '' : 'Please choose a heart specialist.',
+      date: v => v && !$('.err', date.closest('.field')).textContent ? '' : 'Choose a valid weekday.',
+      name: v => v.trim().length >= 2 ? '' : 'Enter your full name.',
+      phone: v => v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a valid phone number.',
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address.'
+    };
+    ['name', 'phone', 'email'].forEach(id => $('#' + id).addEventListener('input', e => setError(e.target, rules[id](e.target.value))));
+
+    function validate(i) {
+      let ok = true;
+      $$('[required]', sets[i]).forEach(el => { if (!setError(el, rules[el.id](el.value))) ok = false; });
+      if (i === 1 && !slot) { $('#slotErr').textContent = 'Please select a time.'; ok = false; }
+      return ok;
+    }
+    function showStep(i) {
+      step = i;
+      sets.forEach((s, n) => s.classList.toggle('on', n === i));
+      $$('.steps li').forEach((li, n) => li.classList.toggle('on', n <= i));
+    }
+    $$('.next').forEach(b => b.onclick = () => validate(step) && showStep(step + 1));
+    $$('.back').forEach(b => b.onclick = () => showStep(step - 1));
+
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (step < 2) { if (validate(step)) showStep(step + 1); return; }
+      if (!validate(2)) return;
+      const booking = { doctor: doctor.value, date: date.value, time: slot };
+      try { localStorage.setItem('nb_heart_bookings', JSON.stringify([...saved(), booking])); } catch { }
+      const rows = {
+        Patient: $('#name').value.trim(),
+        Program: dept.value,
+        Specialist: doctor.value,
+        When: new Date(date.value + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ', ' + slot
+      };
+      const noteVal = $('#note').value.trim();
+      if (noteVal) rows.Notes = noteVal;
+      const dl = $('#summary'); dl.replaceChildren();
+      Object.entries(rows).forEach(([k, v]) => {
+        const dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = k; dd.textContent = v; dl.append(dt, dd);
+      });
+      showStep(3);
+      toast('Demo consultation request saved. No real appointment was made.');
+    };
+    $('#again').onclick = () => { form.reset(); fillDoctors(); resetSlots(); showStep(0); };
+
+    function startBooking(department, name = '') {
+      form.reset(); dept.value = department; fillDoctors(); doctor.value = name; resetSlots(); showStep(0);
+      goTo('#book');
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    /* ---------- FAQ & Insurance ---------- */
+    $('#faqs').innerHTML = faqs.map(([q, a]) =>
+      `<div class="faq"><button aria-expanded="false">${q}<i class="fa-solid fa-plus" aria-hidden="true"></i></button><div class="answer"><div><p>${a}</p></div></div></div>`
+    ).join('');
+    $('#faqs').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open'));
+    };
+
+    const plans = ['Aetna', 'Blue Cross Blue Shield', 'Cigna', 'UnitedHealthcare', 'Humana', 'Medicare', 'Medicaid', 'Kaiser Permanente', 'Tricare'];
+    $('#ins').oninput = e => {
+      const q = e.target.value.trim().toLowerCase();
+      const found = plans.filter(p => p.toLowerCase().includes(q));
+      $('#insResult').textContent = q.length < 2 ? 'We accept most major commercial plans and Medicare.'
+        : found.length ? `Accepted: ${found.join(', ')}. Please confirm specialist referral rules with billing.`
+          : 'Not on our quick list. Call Cardiology Billing at (555) 010-3300 to check.';
+    };
+    $('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
