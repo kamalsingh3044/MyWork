@@ -1,0 +1,46 @@
+@DotnetApi_HostAddress = http://localhost:5291
+
+### Health Check
+GET {{DotnetApi_HostAddress}}/health
+Accept: application/json
+
+### Weather Forecast
+GET {{DotnetApi_HostAddress}}/WeatherForecast
+Accept: application/json
+
+### List Products
+GET {{DotnetApi_HostAddress}}/api/products
+Accept: application/json
+
+### Search Products
+GET {{DotnetApi_HostAddress}}/api/products?search=Monitor
+Accept: application/json
+
+### Get Product by ID
+GET {{DotnetApi_HostAddress}}/api/products/1
+Accept: application/json
+
+### Create Product
+POST {{DotnetApi_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Ergonomic Mouse",
+  "category": "Peripherals",
+  "price": 79.99,
+  "stock": 40
+}
+
+### Update Product
+PUT {{DotnetApi_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Wireless Mechanical Keyboard Pro",
+  "category": "Peripherals",
+  "price": 149.99,
+  "stock": 20
+}
+
+### Delete Product
+DELETE {{DotnetApi_HostAddress}}/api/products/2
